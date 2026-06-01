@@ -216,3 +216,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Professor reference materials (large zip files, not project code)
+referance /
+referance/
+
+# SQLite database files (runtime data, not source code)
+*.db
+nutrition.db
+database/nutrition.db

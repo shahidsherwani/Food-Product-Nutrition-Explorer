@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Compare Products — Nutrition Explorer{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">📊 Product Comparison</h2>
+
+{% if error %}
+  <div class="alert alert-warning">{{ error }}</div>
+  <a href="/" class="btn btn-success">Back to Search</a>
+{% else %}
+
+<!-- Product header cards -->
+<div class="row mb-4">
+  {% for p in products %}
+  <div class="col text-center">
+    {% if p.image_url %}
+      <img src="{{ p.image_url }}" style="height:80px;object-fit:contain;" class="mb-2">
+    {% endif %}
+    <h6>{{ p.name }}</h6>
+    <small class="text-muted">{{ p.brand }}</small><br>
+    {% if p.nutriscore %}
+      <span class="nutriscore ns-{{ p.nutriscore | lower }}">{{ p.nutriscore }}</span>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Nutrition comparison table -->
+<h5>Nutrition per 100g</h5>
+<div class="table-responsive mb-4">
+  <table class="table table-bordered table-hover align-middle">
+    <thead class="table-success">
+      <tr>
+        <th>Nutrient</th>
+        {% for p in products %}<th>{{ p.name[:25] }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for nutrient, key in [('Energy (kcal)','energy_kcal'),('Fat (g)','fat'),('Saturated Fat (g)','saturated_fat'),('Carbs (g)','carbs'),('Sugars (g)','sugars'),('Protein (g)','protein'),('Salt (g)','salt')] %}
+      <tr>
+        <td><strong>{{ nutrient }}</strong></td>
+        {% for p in products %}
+          <td>{{ p[key] | round(1) if p[key] is not none else '—' }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Chart.js Charts -->
+<div class="row">
+  <div class="col-md-8">
+    <h5>Macronutrient Comparison</h5>
+    <canvas id="barChart"></canvas>
+  </div>
+  <div class="col-md-4">
+    <h5>Nutri-Score Distribution</h5>
+    <canvas id="scoreChart"></canvas>
+  </div>
+</div>
+
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if bar_chart_json %}
+<script>
+  new Chart(document.getElementById('barChart'),
+    {{ bar_chart_json | safe }}
+  );
+  new Chart(document.getElementById('scoreChart'),
+    {{ score_chart_json | safe }}
+  );
+</script>
+{% endif %}
+{% endblock %}

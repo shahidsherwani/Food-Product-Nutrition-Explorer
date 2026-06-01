@@ -1,1 +1,8 @@
-
+flask
+requests
+folium
+matplotlib
+plotly
+pandas
+pytest
+numpy
