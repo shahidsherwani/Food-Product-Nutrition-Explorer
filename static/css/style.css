@@ -1,0 +1,25 @@
+/* Nutri-Score badges */
+.nutriscore { display:inline-block; padding:3px 12px; border-radius:4px; font-weight:700; color:#fff; font-size:1rem; letter-spacing:1px; }
+.ns-a { background:#038141; }
+.ns-b { background:#85bb2f; }
+.ns-c { background:#fecb02; color:#333; }
+.ns-d { background:#ee8100; }
+.ns-e { background:#e63312; }
+.ns-unknown { background:#aaa; }
+
+/* Product cards */
+.product-card { transition: transform .15s, box-shadow .15s; }
+.product-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+
+/* Nutrition table highlight */
+.table tbody tr:hover td { background-color: #f0fff4; }
+
+/* Search bar */
+.search-hero { background: linear-gradient(135deg, #198754 0%, #20c997 100%); padding: 3rem 1rem; border-radius: 12px; color: #fff; margin-bottom: 2rem; }
+.search-hero h1 { font-size: 2rem; font-weight: 700; }
+
+/* Map container */
+.map-container iframe { width:100% !important; height:520px !important; border:0; border-radius:8px; }
+
+/* Footer */
+footer { border-top: 1px solid #dee2e6; padding-top: 1rem; }

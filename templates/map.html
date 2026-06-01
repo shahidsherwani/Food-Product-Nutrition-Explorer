@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Origin Map — Nutrition Explorer{% endblock %}
+
+{% block content %}
+<h2 class="mb-3">🗺️ Product Origin Map</h2>
+<p class="text-muted">Showing origin countries of your saved products.</p>
+
+{% if map_html %}
+  <div class="rounded shadow overflow-hidden" style="height:520px;">
+    {{ map_html | safe }}
+  </div>
+{% else %}
+  <div class="alert alert-info">No saved products with country data. <a href="/">Save some products first!</a></div>
+{% endif %}
+{% endblock %}
