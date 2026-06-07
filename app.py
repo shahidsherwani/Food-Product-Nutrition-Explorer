@@ -100,18 +100,28 @@ def map_view():
     import folium
     saved = get_all_products()
     m = folium.Map(location=[20, 0], zoom_start=2, tiles="OpenStreetMap")
+    placed = set()
     for p in saved:
-        country = p.get("origin_country", "")
-        if not country:
+        raw = p.get("origin_country", "") or ""
+        # origin_country is a comma-separated list — try each until one resolves
+        countries = [c.strip() for c in raw.split(",") if c.strip()]
+        coords = None
+        for country in countries:
+            coords = get_country_coords(country)
+            if coords:
+                break
+        if not coords:
             continue
-        coords = get_country_coords(country)
-        if coords:
-            folium.Marker(
-                location=[coords["lat"], coords["lon"]],
-                popup=f"{p['name']} ({p['brand']})",
-                tooltip=coords["name"],
-                icon=folium.Icon(color="green", icon="leaf", prefix="fa")
-            ).add_to(m)
+        key = (round(coords["lat"], 1), round(coords["lon"], 1))
+        if key in placed:
+            continue
+        placed.add(key)
+        folium.Marker(
+            location=[coords["lat"], coords["lon"]],
+            popup=f"{p['name']} ({p['brand']})",
+            tooltip=coords["name"],
+            icon=folium.Icon(color="green", icon="leaf", prefix="fa")
+        ).add_to(m)
     map_html = m._repr_html_()
     return render_template("map.html", map_html=map_html)
 
