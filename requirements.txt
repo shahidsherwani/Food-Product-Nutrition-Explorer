@@ -4,5 +4,7 @@ folium
 matplotlib
 plotly
 pandas
-pytest
 numpy
+pytest
+selenium
+webdriver-manager
