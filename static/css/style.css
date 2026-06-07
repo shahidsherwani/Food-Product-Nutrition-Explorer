@@ -1,25 +1,234 @@
-/* Nutri-Score badges */
-.nutriscore { display:inline-block; padding:3px 12px; border-radius:4px; font-weight:700; color:#fff; font-size:1rem; letter-spacing:1px; }
-.ns-a { background:#038141; }
-.ns-b { background:#85bb2f; }
-.ns-c { background:#fecb02; color:#333; }
-.ns-d { background:#ee8100; }
-.ns-e { background:#e63312; }
-.ns-unknown { background:#aaa; }
+/* ============================================================
+   THEME — Food & Nutrition Explorer
+   Palette: Deep green #1a4731, Accent #2ecc71, Light #f4faf6
+   ============================================================ */
 
-/* Product cards */
-.product-card { transition: transform .15s, box-shadow .15s; }
-.product-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+:root {
+  --green-dark:   #1a4731;
+  --green-mid:    #198754;
+  --green-light:  #2ecc71;
+  --green-pale:   #f4faf6;
+  --accent:       #ff6b35;
+  --text-dark:    #1c2b20;
+  --text-muted:   #6c757d;
+  --card-shadow:  0 4px 20px rgba(26,71,49,.10);
+  --radius:       12px;
+}
 
-/* Nutrition table highlight */
-.table tbody tr:hover td { background-color: #f0fff4; }
+/* ── Base ─────────────────────────────────────────────────── */
+body {
+  background: var(--green-pale);
+  color: var(--text-dark);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
 
-/* Search bar */
-.search-hero { background: linear-gradient(135deg, #198754 0%, #20c997 100%); padding: 3rem 1rem; border-radius: 12px; color: #fff; margin-bottom: 2rem; }
-.search-hero h1 { font-size: 2rem; font-weight: 700; }
+/* ── Navbar ───────────────────────────────────────────────── */
+.navbar {
+  background: var(--green-dark) !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,.2);
+  padding: .75rem 0;
+}
+.navbar-brand {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -.3px;
+  color: #fff !important;
+}
+.navbar-brand span { color: var(--green-light); }
+.nav-link {
+  font-weight: 500;
+  color: rgba(255,255,255,.8) !important;
+  padding: .4rem .9rem !important;
+  border-radius: 6px;
+  transition: background .15s;
+}
+.nav-link:hover, .nav-link.active {
+  background: rgba(255,255,255,.12);
+  color: #fff !important;
+}
 
-/* Map container */
-.map-container iframe { width:100% !important; height:520px !important; border:0; border-radius:8px; }
+/* ── Search Hero ──────────────────────────────────────────── */
+.search-hero {
+  background: linear-gradient(135deg, var(--green-dark) 0%, #2d7a55 60%, var(--green-light) 100%);
+  padding: 3.5rem 2rem;
+  border-radius: var(--radius);
+  color: #fff;
+  margin-bottom: 2rem;
+  box-shadow: var(--card-shadow);
+  position: relative;
+  overflow: hidden;
+}
+.search-hero::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  background: rgba(255,255,255,.05);
+  border-radius: 50%;
+}
+.search-hero h1 { font-size: 2.2rem; font-weight: 800; }
+.search-hero p  { font-size: 1.05rem; opacity: .85; }
+.search-hero .form-control {
+  border-radius: 8px 0 0 8px;
+  border: none;
+  padding: .75rem 1.2rem;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.1);
+}
+.search-hero .btn-search {
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 0 8px 8px 0;
+  padding: .75rem 1.8rem;
+  transition: background .2s;
+}
+.search-hero .btn-search:hover { background: #e5501e; }
 
-/* Footer */
-footer { border-top: 1px solid #dee2e6; padding-top: 1rem; }
+/* ── Cards ────────────────────────────────────────────────── */
+.card {
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  background: #fff;
+}
+.product-card { transition: transform .18s, box-shadow .18s; }
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(26,71,49,.16);
+}
+.card-header-green {
+  background: var(--green-dark);
+  color: #fff;
+  border-radius: var(--radius) var(--radius) 0 0 !important;
+  padding: .85rem 1.2rem;
+  font-weight: 700;
+}
+
+/* ── Nutri-Score Badges ───────────────────────────────────── */
+.nutriscore {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: .95rem;
+  letter-spacing: 1px;
+  color: #fff;
+  text-transform: uppercase;
+}
+.ns-a { background: #038141; }
+.ns-b { background: #85bb2f; }
+.ns-c { background: #fecb02; color: #333; }
+.ns-d { background: #ee8100; }
+.ns-e { background: #e63312; }
+.ns-unknown { background: #aaa; }
+
+/* ── Nutrition Table ──────────────────────────────────────── */
+.nutrition-table th {
+  background: var(--green-dark);
+  color: #fff;
+  font-weight: 600;
+}
+.nutrition-table tbody tr:hover td {
+  background: #edfaf2;
+}
+.nutrition-table td:last-child {
+  font-weight: 600;
+  color: var(--green-dark);
+}
+
+/* ── Stat Pills (product page) ────────────────────────────── */
+.stat-pill {
+  background: var(--green-pale);
+  border: 1.5px solid #c3e6cb;
+  border-radius: 50px;
+  padding: .45rem 1.1rem;
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--green-dark);
+  display: inline-block;
+}
+
+/* ── Section headings ─────────────────────────────────────── */
+.section-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  border-left: 4px solid var(--green-light);
+  padding-left: .65rem;
+  margin-bottom: 1rem;
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn-save {
+  background: var(--green-mid);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: .55rem 1.4rem;
+  transition: background .2s;
+}
+.btn-save:hover { background: var(--green-dark); color: #fff; }
+.btn-saved {
+  background: transparent;
+  border: 2px solid var(--green-mid);
+  color: var(--green-mid);
+  font-weight: 600;
+  border-radius: 8px;
+  padding: .55rem 1.4rem;
+}
+
+/* ── Allergen alert ───────────────────────────────────────── */
+.allergen-box {
+  background: #fff8e1;
+  border-left: 4px solid #ffc107;
+  border-radius: 8px;
+  padding: .75rem 1rem;
+  font-size: .9rem;
+}
+
+/* ── Page header banner ───────────────────────────────────── */
+.page-banner {
+  background: linear-gradient(90deg, var(--green-dark), #2d7a55);
+  color: #fff;
+  padding: 1.4rem 1.8rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.8rem;
+  box-shadow: var(--card-shadow);
+}
+.page-banner h2 { font-weight: 800; margin: 0; font-size: 1.6rem; }
+.page-banner p  { margin: .2rem 0 0; opacity: .8; font-size: .95rem; }
+
+/* ── Map ──────────────────────────────────────────────────── */
+.map-wrapper {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  height: 520px;
+}
+.map-wrapper iframe, .map-wrapper > div {
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+footer {
+  border-top: 1px solid #d4edda;
+  padding-top: 1rem;
+  color: var(--text-muted);
+}
+footer a { color: var(--green-mid); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* ── Compare table ────────────────────────────────────────── */
+.compare-header-card {
+  border-top: 4px solid var(--green-light);
+}
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #a8d5b5; border-radius: 4px; }

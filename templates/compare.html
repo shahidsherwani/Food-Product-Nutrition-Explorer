@@ -2,61 +2,82 @@
 {% block title %}Compare Products — Nutrition Explorer{% endblock %}
 
 {% block content %}
-<h2 class="mb-4">📊 Product Comparison</h2>
+
+<div class="page-banner mb-4">
+  <h2>📊 Product Comparison</h2>
+  <p>Side-by-side nutrition breakdown</p>
+</div>
 
 {% if error %}
-  <div class="alert alert-warning">{{ error }}</div>
-  <a href="/" class="btn btn-success">Back to Search</a>
+  <div class="alert alert-warning rounded-3">{{ error }}</div>
+  <a href="/" class="btn btn-save">Back to Search</a>
 {% else %}
 
 <!-- Product header cards -->
-<div class="row mb-4">
+<div class="row mb-4 g-3">
   {% for p in products %}
   <div class="col text-center">
-    {% if p.image_url %}
-      <img src="{{ p.image_url }}" style="height:80px;object-fit:contain;" class="mb-2">
-    {% endif %}
-    <h6>{{ p.name }}</h6>
-    <small class="text-muted">{{ p.brand }}</small><br>
-    {% if p.nutriscore %}
-      <span class="nutriscore ns-{{ p.nutriscore | lower }}">{{ p.nutriscore }}</span>
-    {% endif %}
+    <div class="card compare-header-card p-3 h-100">
+      {% if p.image_url %}
+        <img src="{{ p.image_url }}" style="height:90px;object-fit:contain;" class="mb-2 mx-auto d-block">
+      {% else %}
+        <div style="font-size:3rem;">🍽️</div>
+      {% endif %}
+      <h6 class="fw-bold mb-1">{{ p.name[:30] }}</h6>
+      <small class="text-muted">{{ p.brand }}</small><br>
+      <span class="nutriscore ns-{{ p.nutriscore | lower if p.nutriscore else 'unknown' }} mt-2">
+        {{ p.nutriscore if p.nutriscore else '?' }}
+      </span>
+    </div>
   </div>
   {% endfor %}
 </div>
 
-<!-- Nutrition comparison table -->
-<h5>Nutrition per 100g</h5>
-<div class="table-responsive mb-4">
-  <table class="table table-bordered table-hover align-middle">
-    <thead class="table-success">
-      <tr>
-        <th>Nutrient</th>
-        {% for p in products %}<th>{{ p.name[:25] }}</th>{% endfor %}
-      </tr>
-    </thead>
-    <tbody>
-      {% for nutrient, key in [('Energy (kcal)','energy_kcal'),('Fat (g)','fat'),('Saturated Fat (g)','saturated_fat'),('Carbs (g)','carbs'),('Sugars (g)','sugars'),('Protein (g)','protein'),('Salt (g)','salt')] %}
-      <tr>
-        <td><strong>{{ nutrient }}</strong></td>
-        {% for p in products %}
-          <td>{{ p[key] | round(1) if p[key] is not none else '—' }}</td>
+<!-- Nutrition table -->
+<div class="card p-3 mb-4">
+  <div class="section-title">Nutrition per 100g</div>
+  <div class="table-responsive">
+    <table class="table nutrition-table mb-0">
+      <thead>
+        <tr>
+          <th>Nutrient</th>
+          {% for p in products %}<th>{{ p.name[:20] }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for label, key in [
+          ('⚡ Energy (kcal)', 'energy_kcal'),
+          ('🧈 Fat (g)',       'fat'),
+          ('Saturated Fat (g)','saturated_fat'),
+          ('🌾 Carbs (g)',     'carbs'),
+          ('🍬 Sugars (g)',    'sugars'),
+          ('🥩 Protein (g)',   'protein'),
+          ('🧂 Salt (g)',      'salt')] %}
+        <tr>
+          <td><strong>{{ label }}</strong></td>
+          {% for p in products %}
+            <td>{{ p[key] | round(1) if p[key] is not none else '—' }}</td>
+          {% endfor %}
+        </tr>
         {% endfor %}
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+      </tbody>
+    </table>
+  </div>
 </div>
 
-<!-- Chart.js Charts -->
-<div class="row">
+<!-- Charts -->
+<div class="row g-4">
   <div class="col-md-8">
-    <h5>Macronutrient Comparison</h5>
-    <canvas id="barChart"></canvas>
+    <div class="card p-3">
+      <div class="section-title">Macronutrient Comparison</div>
+      <canvas id="barChart"></canvas>
+    </div>
   </div>
   <div class="col-md-4">
-    <h5>Nutri-Score Distribution</h5>
-    <canvas id="scoreChart"></canvas>
+    <div class="card p-3">
+      <div class="section-title">Nutri-Score</div>
+      <canvas id="scoreChart"></canvas>
+    </div>
   </div>
 </div>
 
@@ -66,12 +87,8 @@
 {% block scripts %}
 {% if bar_chart_json %}
 <script>
-  new Chart(document.getElementById('barChart'),
-    {{ bar_chart_json | safe }}
-  );
-  new Chart(document.getElementById('scoreChart'),
-    {{ score_chart_json | safe }}
-  );
+  new Chart(document.getElementById('barChart'),   {{ bar_chart_json   | safe }});
+  new Chart(document.getElementById('scoreChart'), {{ score_chart_json | safe }});
 </script>
 {% endif %}
 {% endblock %}

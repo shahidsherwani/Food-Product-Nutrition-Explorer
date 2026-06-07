@@ -2,14 +2,26 @@
 {% block title %}Origin Map — Nutrition Explorer{% endblock %}
 
 {% block content %}
-<h2 class="mb-3">🗺️ Product Origin Map</h2>
-<p class="text-muted">Showing origin countries of your saved products.</p>
+
+<div class="page-banner mb-4">
+  <h2>🗺️ Product Origin Map</h2>
+  <p>Where your saved products come from</p>
+</div>
 
 {% if map_html %}
-  <div class="rounded shadow overflow-hidden" style="height:520px;">
-    {{ map_html | safe }}
+  <div class="card p-0 overflow-hidden" style="border-radius:12px;box-shadow:var(--card-shadow);">
+    <div class="map-wrapper">
+      {{ map_html | safe }}
+    </div>
   </div>
+  <p class="text-muted small text-center mt-2">Click any pin to see the product name and brand</p>
 {% else %}
-  <div class="alert alert-info">No saved products with country data. <a href="/">Save some products first!</a></div>
+  <div class="card p-5 text-center">
+    <div style="font-size:3.5rem;">🗺️</div>
+    <h5 class="mt-3 fw-bold">No map data yet</h5>
+    <p class="text-muted">Save products with country data and they'll appear here.</p>
+    <a href="/" class="btn btn-save mx-auto" style="width:fit-content;">Go to Search</a>
+  </div>
 {% endif %}
+
 {% endblock %}
