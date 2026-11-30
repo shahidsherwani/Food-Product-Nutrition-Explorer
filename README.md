@@ -87,7 +87,7 @@ Food-Product-Nutrition-Explorer/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Sameer-kulkarni-s/Food-Product-Nutrition-Explorer.git
+git clone https://github.com/shahidsherwani/Food-Product-Nutrition-Explorer.git
 cd Food-Product-Nutrition-Explorer
 ```
 
