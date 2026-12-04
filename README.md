@@ -6,6 +6,16 @@ Data is sourced from the **Open Food Facts API** and **REST Countries API**, sto
 
 ---
 
+## My contribution
+
+I contributed to the Flask routes, SQLite database layer and Folium origin map in this academic team project.
+
+## Application preview
+
+![Food Explorer search page](docs/screenshots/search.jpg)
+
+Actual local Flask application, showing the search entry point and the product comparison and map features. Captured from the checked-out project.
+
 ## Features
 
 - **Search** millions of food products by name or brand
